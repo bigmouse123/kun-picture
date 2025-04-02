@@ -28,6 +28,15 @@ public interface UserService extends IService<User> {
     long userRegister(UserRegisterRequest userRegisterRequest);
 
     /**
+     * 用户登录
+     *
+     * @param userLoginRequest 用户登录信息
+     * @param request          携带登录后的user
+     * @return 脱敏后的用户数据
+     */
+    LoginUserVO userLogin(UserLoginRequest userLoginRequest, HttpServletRequest request);
+
+    /**
      * 加密
      *
      * @param userPassword 用户密码
@@ -36,13 +45,12 @@ public interface UserService extends IService<User> {
     String getEncryptPassword(String userPassword);
 
     /**
-     * 用户登录
+     * 得到当前登录用户
      *
-     * @param userLoginRequest 用户登录信息
-     * @param request          携带登录后的user
-     * @return 脱敏后的用户数据
+     * @param request 携带登录中的user
+     * @return 当前登录用户
      */
-    LoginUserVO userLogin(UserLoginRequest userLoginRequest, HttpServletRequest request);
+    User getLoginUser(HttpServletRequest request);
 
     /**
      * 获得脱敏后的用户登录信息
@@ -69,14 +77,6 @@ public interface UserService extends IService<User> {
     List<UserVO> getUserVOList(List<User> userList);
 
     /**
-     * 得到当前登录用户
-     *
-     * @param request 携带登录中的user
-     * @return 当前登录用户
-     */
-    User getLoginUser(HttpServletRequest request);
-
-    /**
      * 用户登录注销
      *
      * @param request 携带登录中的user
@@ -91,4 +91,12 @@ public interface UserService extends IService<User> {
      * @return
      */
     QueryWrapper<User> getQueryWrapper(UserQueryRequest userQueryRequest);
+
+    /**
+     * 是否为管理员
+     *
+     * @param user
+     * @return
+     */
+    boolean isAdmin(User user);
 }
