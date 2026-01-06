@@ -2,10 +2,7 @@ package com.jiankun.kunpicturebackend.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.jiankun.kunpicturebackend.model.dto.picture.PictureQueryRequest;
-import com.jiankun.kunpicturebackend.model.dto.picture.PictureReviewRequest;
-import com.jiankun.kunpicturebackend.model.dto.picture.PictureUploadByBatchRequest;
-import com.jiankun.kunpicturebackend.model.dto.picture.PictureUploadRequest;
+import com.jiankun.kunpicturebackend.model.dto.picture.*;
 import com.jiankun.kunpicturebackend.model.entity.Picture;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.jiankun.kunpicturebackend.model.entity.User;
@@ -101,4 +98,28 @@ public interface PictureService extends IService<Picture> {
      */
     @Async
     void clearPictureFile(Picture oldPicture);
+
+    /**
+     * 校验图片权限
+     *
+     * @param loginUser
+     * @param picture
+     */
+    void checkPictureAuth(User loginUser, Picture picture);
+
+    /**
+     * 删除图片
+     *
+     * @param pictureId
+     * @param loginUser
+     */
+    void deletePicture(long pictureId, User loginUser);
+
+    /**
+     * 编辑图片
+     *
+     * @param pictureEditRequest
+     * @param loginUser
+     */
+    void editPicture(PictureEditRequest pictureEditRequest, User loginUser);
 }
