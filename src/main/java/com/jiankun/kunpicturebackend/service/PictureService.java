@@ -8,9 +8,11 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import com.jiankun.kunpicturebackend.model.entity.User;
 import com.jiankun.kunpicturebackend.model.vo.PictureVO;
 import org.springframework.scheduling.annotation.Async;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.servlet.http.HttpServletRequest;
+import java.util.List;
 
 /**
  * @author a1595
@@ -122,4 +124,33 @@ public interface PictureService extends IService<Picture> {
      * @param loginUser
      */
     void editPicture(PictureEditRequest pictureEditRequest, User loginUser);
+
+    /**
+     * 根据颜色搜索图片
+     *
+     * @param spaceId
+     * @param picColor
+     * @param loginUser
+     * @return
+     */
+    List<PictureVO> searchPictureByColor(Long spaceId, String picColor, User loginUser);
+
+    /**
+     * 批量编辑图片
+     *
+     * @param pictureEditByBatchRequest
+     * @param loginUser
+     */
+    void editPictureByBatch(PictureEditByBatchRequest pictureEditByBatchRequest, User loginUser);
+
+    /**
+     * 批量编辑图片
+     *
+     * @param request
+     * @param spaceId
+     * @param loginUserId
+     * @return
+     */
+    @Transactional(rollbackFor = Exception.class)
+    void batchEditPictureMetadata(PictureBatchEditRequest request, Long spaceId, Long loginUserId);
 }
