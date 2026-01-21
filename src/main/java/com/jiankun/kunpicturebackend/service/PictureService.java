@@ -2,6 +2,7 @@ package com.jiankun.kunpicturebackend.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.jiankun.kunpicturebackend.api.aliyunai.model.CreateOutPaintingTaskResponse;
 import com.jiankun.kunpicturebackend.model.dto.picture.*;
 import com.jiankun.kunpicturebackend.model.entity.Picture;
 import com.baomidou.mybatisplus.extension.service.IService;
@@ -153,4 +154,12 @@ public interface PictureService extends IService<Picture> {
      */
     @Transactional(rollbackFor = Exception.class)
     void batchEditPictureMetadata(PictureBatchEditRequest request, Long spaceId, Long loginUserId);
+
+    /**
+     * 创建扩图任务
+     *
+     * @param createPictureOutPaintingTaskRequest
+     * @param loginUser
+     */
+    CreateOutPaintingTaskResponse createPictureOutPaintingTask(CreatePictureOutPaintingTaskRequest createPictureOutPaintingTaskRequest, User loginUser);
 }
